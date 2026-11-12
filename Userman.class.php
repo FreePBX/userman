@@ -3665,10 +3665,16 @@ class Userman extends FreePBX_Helpers implements BMO {
 				$tokens = [];
 			}
 			foreach($tokens as $token => $data) {
-				if(($data['id'] == $id) && !empty($token['time']) && $data['valid'] > $time) {
+				if(($data['id'] == $id) && !empty($data['time']) && $data['valid'] > $time) {
 					if(!$force) {
 						return false;
 					}
+				}
+			}
+
+			foreach ($tokens as $existing => $data) {
+				if (isset($data['id']) && $data['id'] == $id) {
+					unset($tokens[$existing]);
 				}
 			}
 			$token = bin2hex(openssl_random_pseudo_bytes(16));
@@ -3708,7 +3714,11 @@ class Userman extends FreePBX_Helpers implements BMO {
 		if(!empty($user)) {
 			$this->FreePBX->Hooks->processHooks($user);
 			$tokens = $this->getGlobalsetting('passresettoken');
-			unset($tokens[$token]);
+			foreach ($tokens as $existing => $data) {
+				if (isset($data['id']) && $data['id'] == $user['id']) {
+					unset($tokens[$existing]);
+				}
+			}
 			$this->setGlobalsetting('passresettoken',$tokens);
 			$this->updateUser($user['id'], $user['username'], $user['username'], $user['default_extension'], $user['description'], $user, $newpassword);
 			return true;
