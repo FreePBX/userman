@@ -229,6 +229,14 @@ class PasswordExpReminder {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    private function loginFailureMessage($attempts)
+    {
+        if ((int) $attempts >= 5) {
+            return _('You have reached your limit. Please try again after some time.');
+        }
+        return _('Invalid Login Credentials');
+    }
+
     public function checkPasswordReminder($request)
     {
         $response = [];
@@ -253,6 +261,14 @@ class PasswordExpReminder {
             return ['status' => false, 'isSessionAlreadyUnlocked' => true];
         }
 
+        $remoteIp = $this->Userman->getRemoteClientIp();
+        if ($this->Userman->isRemoteAuthRateLimited($remoteIp, $username)) {
+            $this->Userman->applyRemoteAuthBackoff(5);
+            $response['loginfailed'] = true;
+            $response['message'] = $this->loginFailureMessage(5);
+            return $response;
+        }
+
         # Check this user is a UCP user or admin user because ucp users can also login to admin panel
         $res = $this->isUCPUser($username);
         if ($res['status']) {
@@ -261,12 +277,14 @@ class PasswordExpReminder {
             $usertype = self::USER_TYPE_ADMIN;
         }
         
-        $response['usertype'] = $usertype;
-
-        if ($loginpanel == 'ucp' && $usertype == self::USER_TYPE_ADMIN) {
-            $this->logAuthFailure($username);
-            return ['status' => false, 'isSessionAlreadyUnlocked' => false, 'message' =>  _('Invalid Credentials')];
-        }
+		if ($loginpanel == 'ucp' && $usertype == self::USER_TYPE_ADMIN) {
+			$this->logAuthFailure($username);
+			$attempts = $this->Userman->recordRemoteAuthFailure($remoteIp, $username);
+			$this->Userman->applyRemoteAuthBackoff($attempts);
+			$response['loginfailed'] = true;
+			$response['message'] = $this->loginFailureMessage($attempts);
+			return $response;
+		}
 
         # Check for correct credentials
         $status = false;
@@ -293,8 +311,10 @@ class PasswordExpReminder {
             }
         }
 
-        if ($status) {
-            // Check Force Password Reset Settings
+		if ($status) {
+			$response['usertype'] = $usertype;
+			$this->Userman->clearRemoteAuthFailures($remoteIp, $username);
+			// Check Force Password Reset Settings
             $isForcePasswordResetEnabledSystemWide = $this->getSettings("forcePasswordReset");
             if($isForcePasswordResetEnabledSystemWide){
                 if ($usertype == self::USER_TYPE_UCP) {
@@ -369,11 +389,14 @@ class PasswordExpReminder {
                     }
                 }
             }
-        } else {
-            $this->logAuthFailure($username);
-            $response['loginfailed'] = true;
-            $response['message'] = _('Invalid Login Credentials');
-        }
+		} else {
+			$this->logAuthFailure($username);
+			$attempts = $this->Userman->recordRemoteAuthFailure($remoteIp, $username);
+			$this->Userman->applyRemoteAuthBackoff($attempts);
+			$response['loginfailed'] = true;
+			$response['message'] = $this->loginFailureMessage($attempts);
+			unset($response['usertype']);
+		}
 
         return $response;
     }
