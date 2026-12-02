@@ -2869,7 +2869,7 @@ class Userman extends FreePBX_Helpers implements BMO {
 	 *
 	 * @return string
 	 */
-	private function getRemoteClientIp() {
+	public function getRemoteClientIp() {
 		$source = $this->FreePBX->Config->get('USERMAN_REMOTE_IP_SOURCE');
 		if($source === 'HTTP_X_FORWARDED_FOR') {
 			$forwarded = $this->getRequestHeaderValue('X-Forwarded-For');
@@ -2930,7 +2930,7 @@ class Userman extends FreePBX_Helpers implements BMO {
 		return hash_equals($expectedKey, $providedKey) && hash_equals($expectedCsrf, $providedCsrf);
 	}
 
-	private function applyRemoteAuthBackoff($attemptNumber) {
+	public function applyRemoteAuthBackoff($attemptNumber) {
 		$attemptNumber = max(1, (int) $attemptNumber);
 		$delayMs = (int) min(self::REMOTE_AUTH_BACKOFF_MAX_MS, self::REMOTE_AUTH_BACKOFF_BASE_MS * (2 ** min($attemptNumber - 1, 4)));
 		usleep($delayMs * 1000);
@@ -2949,7 +2949,7 @@ class Userman extends FreePBX_Helpers implements BMO {
 		freepbx_log_security('Remote auth failure for '.$user.' from '.$ip.' via userman auth AJAX'.$suffix);
 	}
 
-	private function isRemoteAuthRateLimited($ip, $username) {
+	public function isRemoteAuthRateLimited($ip, $username) {
 		$attempts = $this->getRemoteAuthAttempts();
 		$key = $this->getRemoteAuthAttemptKey($ip, $username);
 		if(empty($attempts[$key]['locked_until'])) {
@@ -2963,7 +2963,7 @@ class Userman extends FreePBX_Helpers implements BMO {
 		return false;
 	}
 
-	private function recordRemoteAuthFailure($ip, $username) {
+	public function recordRemoteAuthFailure($ip, $username) {
 		$attempts = $this->getRemoteAuthAttempts();
 		$key = $this->getRemoteAuthAttemptKey($ip, $username);
 		$now = time();
@@ -2987,7 +2987,7 @@ class Userman extends FreePBX_Helpers implements BMO {
 		return $count;
 	}
 
-	private function clearRemoteAuthFailures($ip, $username) {
+	public function clearRemoteAuthFailures($ip, $username) {
 		$attempts = $this->getRemoteAuthAttempts();
 		$key = $this->getRemoteAuthAttemptKey($ip, $username);
 		if(isset($attempts[$key])) {
