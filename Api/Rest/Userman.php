@@ -16,6 +16,7 @@ class Userman extends Base {
 			$users = $freepbx->Userman->getAllUsers();
 			$list = [];
 			foreach ($users as $user) {
+				unset($user['password']);
 				$user['assigned'] = $freepbx->Userman->getAssignedDevices($user['id']);
 
 				$list[] = $user;
@@ -41,6 +42,7 @@ class Userman extends Base {
 			if ($userman) {
 				$user = $freepbx->Userman->getUserByUsername($args['id']);
 				if ($user) {
+					unset($user['password']);
 					$user['assigned'] = $freepbx->Userman->getAssignedDevices($user['id']);
 				}
 			}
@@ -86,6 +88,7 @@ class Userman extends Base {
 			if ($userman) {
 				$user = $freepbx->Userman->getUserByDefaultExtension($args['id']);
 				if ($user) {
+					unset($user['password']);
 					$user['assigned'] = $freepbx->Userman->getAssignedDevices($user['id']);
 				}
 			}
