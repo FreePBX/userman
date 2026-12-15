@@ -4651,10 +4651,18 @@ class Userman extends FreePBX_Helpers implements BMO {
 		return false;
 	}
 
-	/*This will be called from ucp to login to ucp with key */
+	/**This will be called from ucp to login to ucp with key 
+	 * 
+	 * FREEI-3486: UCP login with the template unlock key.
+	 * Accept only the stored secret, then return its user id.
+	 */
 	public function getUidFromUnlockkey($key){
+		$stored = $this->getConfig('unlockkey','templatecreator');
+		if (!is_string($key) || empty($stored) || !hash_equals((string)$stored, $key)) {
+			return false;
+		}
 		$uid = $this->getConfig($key,'templatecreator');
-		return $uid;
+		return ctype_digit((string)$uid) ? (int)$uid : false;
 	}
 	private function getNotificationEmail(){
 		$email ='';
