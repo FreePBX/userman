@@ -11,6 +11,8 @@
 	</description>
   	<more-info>https://sangomakb.atlassian.net/wiki/spaces/PG/pages/20024012/User+Management+Module</more-info>
 	<changelog>
+		*17.0.9* FREEI-3486 Security - Unauthenticated UCP pre-auth login bypass on many systems with generic user templates - GHSA-75gx-r95g-52q8
+		*17.0.9* FREEI-3360 Stop checkPasswordReminder from revealing accounts and reuse the remote auth lockout
 		*17.0.9* FREEI-3347 Changes done for fixing exposing of password hashes
 		*17.0.9* FREEI-3376 Security - Unauthenticated UCP password reset links stay valid after a successful reset
 		*17.0.8.1* FREEI-2949 Display Name Field Is Not Synchronized Between Extensions and User Management

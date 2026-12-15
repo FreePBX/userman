@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 01:23-0500\n"
+"POT-Creation-Date: 2026-12-15 05:03-0500\n"
 "PO-Revision-Date: 2016-12-21 00:22+0200\n"
 "Last-Translator: Alexander <alexander.schley@paranagua.pr.gov.br>\n"
 "Language-Team: Portuguese (Brazil) <http://weblate.freepbx.org/projects/"
@@ -44,7 +44,7 @@ msgid ""
 "the new User Control Panel also uses User Manager."
 msgstr ""
 
-#: Userman.class.php:4755
+#: Userman.class.php:4764
 #, php-format
 msgid "%s User(s)  dashboard widgets reconfigured"
 msgstr ""
@@ -254,12 +254,12 @@ msgstr ""
 msgid "Company"
 msgstr "Empresa"
 
-#: PasswordExpReminder.php:625 assets/js/adminPwdExpReminder.js:75
+#: PasswordExpReminder.php:648 assets/js/adminPwdExpReminder.js:75
 #: assets/js/adminPwdExpReminder.js:88
 msgid "Confirm password does not match"
 msgstr ""
 
-#: PasswordExpReminder.php:621
+#: PasswordExpReminder.php:644
 msgid "Confirm password is required"
 msgstr ""
 
@@ -697,7 +697,7 @@ msgstr ""
 msgid "Group Details"
 msgstr "Detalhes de Grupo"
 
-#: Userman.class.php:4530 functions.inc/auth/Auth.php:488
+#: Userman.class.php:4530 functions.inc/auth/Auth.php:492
 msgid "Group Does Not Exist"
 msgstr "Grupo Não Existe"
 
@@ -743,11 +743,11 @@ msgstr ""
 msgid "Group Successfully Added"
 msgstr "Grupo Adicionado com Sucesso"
 
-#: Userman.class.php:4539 functions.inc/auth/Auth.php:500
+#: Userman.class.php:4539 functions.inc/auth/Auth.php:504
 msgid "Group Successfully Deleted"
 msgstr "Grupo Eliminado com Êxito"
 
-#: functions.inc/auth/Auth.php:624
+#: functions.inc/auth/Auth.php:628
 msgid "Group Successfully Updated"
 msgstr "Grupo Atualizado com Sucesso"
 
@@ -783,7 +783,7 @@ msgstr ""
 msgid "Group updated"
 msgstr "Grupo atualizado"
 
-#: functions.inc/auth/Auth.php:595
+#: functions.inc/auth/Auth.php:599
 msgid "Groupname Can Not Be Blank!"
 msgstr "Nome do grupo não pode estar em branco!"
 
@@ -969,11 +969,7 @@ msgstr "Herdar"
 msgid "Invalid --from value. Use userman or extension."
 msgstr ""
 
-#: PasswordExpReminder.php:267
-msgid "Invalid Credentials"
-msgstr ""
-
-#: PasswordExpReminder.php:374
+#: PasswordExpReminder.php:236
 msgid "Invalid Login Credentials"
 msgstr ""
 
@@ -981,7 +977,7 @@ msgstr ""
 msgid "Invalid Password"
 msgstr ""
 
-#: PasswordExpReminder.php:613
+#: PasswordExpReminder.php:636
 msgid "Invalid Token"
 msgstr ""
 
@@ -1105,7 +1101,7 @@ msgstr "Este usuário pode fazer login nas Páginas Administrativas %s?"
 msgid "Members"
 msgstr ""
 
-#: Userman.class.php:4780 Userman.class.php:4797
+#: Userman.class.php:4789 Userman.class.php:4806
 msgid "Members Not found"
 msgstr ""
 
@@ -1170,7 +1166,7 @@ msgstr ""
 msgid "No"
 msgstr "Não"
 
-#: Userman.class.php:4874
+#: Userman.class.php:4883
 msgid "No Dashboards created"
 msgstr ""
 
@@ -1199,7 +1195,7 @@ msgstr "Nenhum"
 msgid "Not Connected"
 msgstr "Não Conectado"
 
-#: PasswordExpReminder.php:642 PasswordExpReminder.php:645
+#: PasswordExpReminder.php:665 PasswordExpReminder.php:668
 msgid "Not able to reset password"
 msgstr ""
 
@@ -1292,11 +1288,11 @@ msgid ""
 "they login, 5 days prior to the password expiry"
 msgstr ""
 
-#: PasswordExpReminder.php:518
+#: PasswordExpReminder.php:541
 msgid "Password expiry reminder Settings updated successfully"
 msgstr ""
 
-#: PasswordExpReminder.php:617
+#: PasswordExpReminder.php:640
 msgid "Password is required"
 msgstr ""
 
@@ -1435,7 +1431,7 @@ msgstr ""
 "Restringir o modo de exibição deste usuário somente a Ramais, Grupos de "
 "Toque e Filas dentro deste intervalo."
 
-#: PasswordExpReminder.php:289
+#: PasswordExpReminder.php:307
 msgid ""
 "SAML Single Sign-On is enabled for your account. Please sign in using SSO."
 msgstr ""
@@ -1748,7 +1744,7 @@ msgstr ""
 msgid "Template Name can not be blank!"
 msgstr ""
 
-#: Userman.class.php:4729 Userman.class.php:4734 Userman.class.php:4791
+#: Userman.class.php:4738 Userman.class.php:4743 Userman.class.php:4800
 msgid "Template Not assigned"
 msgstr ""
 
@@ -2362,11 +2358,11 @@ msgstr "O UID não era numérico"
 msgid "Unable to create default group"
 msgstr ""
 
-#: functions.inc/auth/Auth.php:589
+#: functions.inc/auth/Auth.php:593
 msgid "Unable to link group to an invalid directory"
 msgstr ""
 
-#: functions.inc/auth/Auth.php:543
+#: functions.inc/auth/Auth.php:547
 msgid "Unable to link user to an invalid directory"
 msgstr ""
 
@@ -2502,7 +2498,7 @@ msgstr "Detalhes do Usuário"
 msgid "User Display Name attribute"
 msgstr ""
 
-#: functions.inc/auth/Auth.php:465
+#: functions.inc/auth/Auth.php:469
 msgid "User Does Not Exist"
 msgstr "Usuário Não Existe"
 
@@ -2570,15 +2566,15 @@ msgstr "Usuário do Gerenciador de Usuários"
 msgid "User Manager to Extension"
 msgstr ""
 
-#: functions.inc/auth/Auth.php:569 functions.inc/auth/modules/Freepbx.php:123
+#: functions.inc/auth/Auth.php:573 functions.inc/auth/modules/Freepbx.php:123
 msgid "User Successfully Added"
 msgstr "Usuário Adicionado com Sucesso"
 
-#: functions.inc/auth/Auth.php:477
+#: functions.inc/auth/Auth.php:481
 msgid "User Successfully Deleted"
 msgstr "Usuário Excluído com Sucesso"
 
-#: functions.inc/auth/Auth.php:578
+#: functions.inc/auth/Auth.php:582
 msgid "User Successfully Updated"
 msgstr "Usuário Atualizado com Sucesso"
 
@@ -2588,7 +2584,7 @@ msgstr "Usuário Atualizado com Sucesso"
 msgid "User Title attribute"
 msgstr ""
 
-#: Userman.class.php:2244 Userman.class.php:4872
+#: Userman.class.php:2244 Userman.class.php:4881
 msgid "User UCP updated"
 msgstr ""
 
@@ -2674,7 +2670,7 @@ msgstr "Usuário atualizado"
 msgid "Username"
 msgstr "Nome de Usuário"
 
-#: functions.inc/auth/Auth.php:549
+#: functions.inc/auth/Auth.php:553
 msgid "Username Can Not Be Blank!"
 msgstr "O nome de usuário não pode ficar em branco!"
 
@@ -2805,7 +2801,11 @@ msgid ""
 "features that require a login"
 msgstr ""
 
-#: PasswordExpReminder.php:312 PasswordExpReminder.php:345
+#: PasswordExpReminder.php:234
+msgid "You have reached your limit. Please try again after some time."
+msgstr ""
+
+#: PasswordExpReminder.php:332 PasswordExpReminder.php:365
 msgid "You must reset your password before continuing"
 msgstr ""
 
@@ -2813,18 +2813,18 @@ msgstr ""
 msgid "Your %brand% Account"
 msgstr "A sua conta %brand%"
 
-#: PasswordExpReminder.php:640
+#: PasswordExpReminder.php:663
 msgid "Your password has been reset successfully"
 msgstr ""
 
-#: PasswordExpReminder.php:357 PasswordExpReminder.php:366
+#: PasswordExpReminder.php:377 PasswordExpReminder.php:386
 #, php-format
 msgid ""
 "Your password will expire in %s day(s). So, please change your password as "
 "soon as possible."
 msgstr ""
 
-#: PasswordExpReminder.php:364
+#: PasswordExpReminder.php:384
 #, php-format
 msgid ""
 "Your password will expire today. So, please change your password as soon as "
@@ -2847,7 +2847,7 @@ msgstr ""
 msgid "group"
 msgstr "grupo"
 
-#: functions.inc/auth/Auth.php:615
+#: functions.inc/auth/Auth.php:619
 msgid "group Successfully Added"
 msgstr "grupo Adicionado com Sucesso"
 
@@ -2891,7 +2891,7 @@ msgstr "nome de usuário é necessário."
 msgid "users"
 msgstr "usuários"
 
-#: Userman.class.php:4757
+#: Userman.class.php:4766
 msgid "widgets not reconfigured"
 msgstr ""
 
