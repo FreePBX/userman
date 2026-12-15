@@ -204,6 +204,10 @@ abstract class Auth {
 	 * @return bool
 	 */
 	public function getUserByID($id, $extraInfo = true) {
+		//validate the id is a number
+		if (!ctype_digit((string)$id)) {
+			return false;
+		}
 		if(!empty($this->config['id'])) {
 			$sql = "SELECT * FROM ".$this->userTable." WHERE id = :id AND auth = :auth LIMIT 1";
 			$sth = $this->db->prepare($sql);
