@@ -11,6 +11,7 @@
 	</description>
   	<more-info>https://sangomakb.atlassian.net/wiki/spaces/PG/pages/20024012/User+Management+Module</more-info>
 	<changelog>
+		*17.0.9* FREEI-3347 Changes done for fixing exposing of password hashes
 		*17.0.9* FREEI-3376 Security - Unauthenticated UCP password reset links stay valid after a successful reset
 		*17.0.8.1* FREEI-2949 Display Name Field Is Not Synchronized Between Extensions and User Management
 		*17.0.8* FREEI-3206 and FREEI-3207 Changes for fixing userman vulnerabilities
